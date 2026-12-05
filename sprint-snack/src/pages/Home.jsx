@@ -3,8 +3,8 @@ import Icon from '../components/Icon.jsx'
 import ProgressRing from '../components/ProgressRing.jsx'
 import TopicRow from '../components/TopicRow.jsx'
 import { findTopic, subjects } from '../data/subjects.js'
-import { relativeDay, todayKey } from '../lib/dates.js'
-import { currentStreak, recommendedTopic, todayXp, topicKey, upcomingPlans } from '../state/selectors.js'
+import { addDays, dayOfMonth, relativeDay, todayKey, weekdayShort, weekRangeLabel } from '../lib/dates.js'
+import { currentStreak, recommendedTopic, todayXp, topicKey, upcomingPlans, weekStats } from '../state/selectors.js'
 import { useProgress } from '../state/useProgress.js'
 
 export default function Home() {
@@ -12,7 +12,9 @@ export default function Home() {
   const today = todayKey()
   const streak = currentStreak(state, today)
   const xpToday = todayXp(state, today)
-  const plan = upcomingPlans(state, today)[0]
+  const [plan, ...laterPlans] = upcomingPlans(state, today)
+  const week = weekStats(state, today)
+  const restOfWeek = laterPlans.filter((p) => p.date <= addDays(week.start, 6))
   const planned = plan ? findTopic(plan.subjectId, plan.topicId) : null
   const next = planned ?? recommendedTopic(state)
   const greeting = state.name ? `Hei, ${state.name}!` : 'Hei!'
@@ -69,6 +71,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="card week-card" aria-labelledby="week-title">
+        <p id="week-title" className="eyebrow">
+          Denne uken · {weekRangeLabel(week.start)}
+        </p>
+        <dl className="week-stats">
+          <div>
+            <dt>minutter</dt>
+            <dd>{week.minutes}</dd>
+          </div>
+          <div>
+            <dt>{week.sessions === 1 ? 'økt fullført' : 'økter fullført'}</dt>
+            <dd>{week.sessions}</dd>
+          </div>
+          <div>
+            <dt>ukens mål</dt>
+            <dd>
+              {Math.min(week.sessions, week.goal)} av {week.goal}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
       <section className="section" aria-labelledby="subjects-title">
         <div className="section__head">
           <h2 id="subjects-title" className="section__title">
@@ -87,14 +111,48 @@ export default function Home() {
         </ul>
       </section>
 
+      <section className="section" aria-labelledby="rest-title">
+        <div className="section__head">
+          <h2 id="rest-title" className="section__title">
+            Resten av uken
+          </h2>
+          <Link className="text-link" to="/mine-okter">
+            Se alle
+          </Link>
+        </div>
+        {restOfWeek.length === 0 ? (
+          <p className="muted">Ingen flere økter planlagt denne uken.</p>
+        ) : (
+          <ul className="plan-list">
+            {restOfWeek.map((p) => {
+              const found = findTopic(p.subjectId, p.topicId)
+              if (!found) return null
+              return (
+                <li key={p.id}>
+                  <Link className="plan-item plan-item--link" to={`/okt/${p.subjectId}/${p.topicId}?plan=${p.id}`}>
+                    <span className="plan-item__when" aria-hidden="true">
+                      <span>{weekdayShort(p.date).toUpperCase()}</span>
+                      <span className="plan-item__time">{dayOfMonth(p.date)}</span>
+                    </span>
+                    <span className="plan-item__body">
+                      <span className="plan-item__title">{found.topic.title}</span>
+                      <span className="muted">
+                        {relativeDay(p.date, today)} kl. {p.time} • {found.subject.name} • {p.minutes} min
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
+
       <section className="section" aria-labelledby="quick-title">
         <div className="section__head">
           <h2 id="quick-title" className="section__title">
             Raske snacks
           </h2>
-          <Link className="text-link" to="/planlegg">
-            Planlegg en ny økt
-          </Link>
         </div>
         <ul className="topic-list">
           {subjects.slice(0, 3).map((s) => (
@@ -107,6 +165,10 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      <Link className="btn btn--ghost btn--block" to="/planlegg">
+        Planlegg en ny økt
+      </Link>
     </div>
   )
 }

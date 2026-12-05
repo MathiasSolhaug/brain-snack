@@ -20,6 +20,7 @@ export default function Plan() {
   const [date, setDate] = useState(days[1])
   const [time, setTime] = useState('17:00')
   const [minutes, setMinutes] = useState(15)
+  const [remind, setRemind] = useState(true)
 
   function chooseSubject(id) {
     setSubjectId(id)
@@ -30,7 +31,7 @@ export default function Plan() {
     e.preventDefault()
     dispatch({
       type: 'plan',
-      session: { id: `p${Date.now().toString(36)}`, subjectId, topicId, date, time, minutes },
+      session: { id: `p${Date.now().toString(36)}`, subjectId, topicId, date, time, minutes, remind },
     })
     navigate('/mine-okter')
   }
@@ -114,6 +115,20 @@ export default function Plan() {
             ))}
           </div>
         </fieldset>
+
+        <label className="switch-row">
+          <span className="switch-row__text">
+            <span className="switch-row__title">Minn meg på økten</span>
+            <span className="muted">{remind ? `Varsling kl. ${time}` : 'Ingen varsling'}</span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            className="switch"
+            checked={remind}
+            onChange={(e) => setRemind(e.target.checked)}
+          />
+        </label>
 
         <button type="submit" className="btn btn--primary btn--block">
           Lagre økten
