@@ -16,7 +16,7 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 export default function App() {
   return (
     <ProgressProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<Home />} />
