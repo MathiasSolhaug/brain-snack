@@ -52,6 +52,7 @@ function SessionRun({ subjectId, topicId }) {
     if (checked) feedbackRef.current?.focus()
   }, [checked])
 
+
   if (!found) {
     return (
       <section className="page">
@@ -176,8 +177,16 @@ function SessionRun({ subjectId, topicId }) {
             ref={feedbackRef}
             tabIndex={-1}
             className={`feedback ${ok ? 'feedback--ok' : 'feedback--miss'}`}
+            onKeyDown={(e) => {
+              // Focus lands here after checking; Enter continues (the button handles its own Enter).
+              if (e.key === 'Enter' && e.target === e.currentTarget && !e.repeat) {
+                e.preventDefault()
+                next()
+              }
+            }}
             role="status"
           >
+            <div className="feedback__body">
             <p className="feedback__title">
               <Icon name={ok ? 'check' : 'x'} size={22} />
               {task.type === 'flash' ? (ok ? 'Bra, du kunne den!' : 'Den tar vi igjen senere') : ok ? 'Riktig!' : 'Ikke helt'}
@@ -185,9 +194,15 @@ function SessionRun({ subjectId, topicId }) {
             </p>
             {!ok && task.type !== 'flash' && <p className="feedback__answer">Riktig svar: {answerText(task)}</p>}
             {task.explain && <p className="feedback__explain">{task.explain}</p>}
-            <button type="button" className="btn btn--primary btn--block" onClick={next}>
-              {isLast ? 'Se resultat' : 'Fortsett'}
-            </button>
+            </div>
+            <div className="feedback__action">
+              <button type="button" className="btn btn--primary btn--block" onClick={next}>
+                {isLast ? 'Se resultat' : 'Fortsett'}
+              </button>
+              <p className="feedback__kbd" aria-hidden="true">
+                eller trykk <kbd>Enter</kbd>
+              </p>
+            </div>
           </div>
         ) : task.type === 'flash' ? (
           flipped ? (

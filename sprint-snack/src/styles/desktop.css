@@ -61,3 +61,55 @@
 @media (min-width: 1024px) {
   .page--home .home-head { justify-content: flex-end; }
 }
+
+/* ---- session footer and answer feedback on desktop ---- */
+.feedback__kbd { display: none; }
+
+@media (min-width: 1024px) {
+  .session__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-4) var(--pad) var(--sp-6);
+    border-top: 0;
+    background: linear-gradient(to top, var(--c-bg) 75%, transparent);
+  }
+  .session__foot > .btn--block { width: auto; min-width: 220px; }
+  .session__check-hint { margin: 0; }
+  .session__rate { grid-template-columns: auto auto; }
+
+  .feedback {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-6);
+    margin: 0;
+    padding: var(--sp-5) var(--sp-6);
+    border-radius: var(--r-card);
+    border-left: 6px solid currentColor;
+    box-shadow: var(--shadow-card);
+  }
+  .feedback__body { display: grid; gap: var(--sp-1); }
+  .feedback__title { gap: var(--sp-2); }
+  .feedback .xp-pop { margin-left: var(--sp-2); }
+  .feedback__explain { font-size: var(--fs-body); max-width: 60ch; }
+  .feedback__action { display: grid; justify-items: center; gap: var(--sp-1); }
+  .feedback__action .btn { min-width: 200px; }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .feedback__kbd { display: block; font-size: var(--fs-xs); color: var(--c-muted); }
+  .feedback__kbd kbd {
+    padding: 1px 6px;
+    border: 1px solid var(--c-line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--c-surface);
+    font: inherit;
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+}
