@@ -1,0 +1,78 @@
+/* Button and answer feedback: hover (mouse only), press, selection, result. Reduced motion is handled in global.css. */
+button, a, summary, [role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation; /* no 300 ms tap delay, no double-tap zoom on buttons */
+}
+
+/* ---- press: every tappable thing sinks a little ---- */
+.btn, .icon-btn, .choice, .tf__btn, .subject-tile, .topic-row, .plan-item, .bottom-nav__link, .back-link, .text-link {
+  transition: transform 120ms var(--ease), background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), box-shadow 120ms var(--ease), color var(--dur) var(--ease);
+}
+.btn:active:not(:disabled), .icon-btn:active:not(:disabled), .subject-tile:active,
+.topic-row:active, a.plan-item:active, .bottom-nav__link:active {
+  transform: scale(0.96);
+}
+.choice:active:not(:disabled), .tf__btn:active:not(:disabled) { transform: scale(0.985); }
+
+/* primary: a "3D" key that presses down */
+.btn--primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--c-accent-strong);
+}
+.btn--dark:active:not(:disabled) { background: var(--c-ink-strong, #0f2a21); }
+.btn--ghost:active:not(:disabled) { background: var(--c-soft); }
+
+/* disabled: clearly unavailable, no press */
+.btn:disabled { box-shadow: none; filter: saturate(0.6); }
+
+/* ---- hover: only for real pointers, so it never sticks on touch ---- */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn--primary:hover:not(:disabled) { box-shadow: 0 4px 0 var(--c-accent-strong); }
+  .btn--dark:hover:not(:disabled) { filter: brightness(1.15); }
+  .btn--ghost:hover:not(:disabled) { border-color: var(--c-ink); }
+  .choice:hover:not(:disabled), .tf__btn:hover:not(:disabled) { border-color: var(--c-muted); }
+  .subject-tile:hover, .topic-row:hover, a.plan-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .text-link:hover, .back-link:hover { color: var(--c-ink); }
+}
+
+/* ---- selection: a quick pop so the tap registers ---- */
+.choice.is-selected, .tf__btn.is-selected { animation: pick 220ms var(--ease); }
+.choice.is-selected .choice__key { transition: background 120ms, color 120ms; }
+
+/* ---- result on the answer itself ---- */
+.choice.is-correct, .tf__btn.is-correct { animation: correct 420ms var(--ease); }
+.choice.is-wrong, .tf__btn.is-wrong { animation: shake 360ms ease-in-out; }
+
+.feedback__title svg { animation: pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+.xp-pop {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-accent);
+  color: var(--c-ink-strong, var(--c-ink));
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  animation: xp 700ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.session__check-hint {
+  margin-bottom: var(--sp-2);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+/* keyboard focus stays visible on every control */
+.btn:focus-visible, .choice:focus-visible, .tf__btn:focus-visible, .icon-btn:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+@keyframes pick { 50% { transform: scale(1.02); } }
+@keyframes correct { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes xp { from { transform: translateY(8px) scale(0.6); opacity: 0; } }

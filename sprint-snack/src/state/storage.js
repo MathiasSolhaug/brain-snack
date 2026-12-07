@@ -1,4 +1,6 @@
-export const STORAGE_KEY = 'sprint-snack:progress:v1'
+export const STORAGE_KEY = 'brain-snack:progress:v1'
+// The app was called Sprint Snack before; read its saved progress once.
+const LEGACY_KEY = 'sprint-snack:progress:v1'
 export const STORAGE_VERSION = 1
 
 export const initialProgress = {
@@ -20,7 +22,7 @@ const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 /** Lazy initial state for useReducer: never throws, falls back to a fresh start. */
 export function loadProgress() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_KEY)
     if (!raw) return initialProgress
     const data = JSON.parse(raw)
     if (!isObject(data) || data.version !== STORAGE_VERSION) return initialProgress

@@ -13,7 +13,7 @@ export default function BottomNav() {
     <nav className="bottom-nav" aria-label="Hovedmeny">
       <p className="bottom-nav__brand">
         <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="32" height="32" />
-        Sprint Snack
+        Brain Snack
       </p>
       <ul className="bottom-nav__list">
         {ITEMS.map((item) => (

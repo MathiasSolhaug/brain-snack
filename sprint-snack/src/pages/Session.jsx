@@ -5,6 +5,7 @@ import Icon from '../components/Icon.jsx'
 import TaskView from '../components/tasks/TaskView.jsx'
 import { findTopic } from '../data/subjects.js'
 import { todayKey } from '../lib/dates.js'
+import { HAPTIC, haptic } from '../lib/haptics.js'
 import { INSTRUCTION, answerText, grade, isAnswered, pickTasks, promptOf, scramble } from '../lib/grade.js'
 import { topicKey } from '../state/selectors.js'
 import { useProgress } from '../state/useProgress.js'
@@ -70,9 +71,11 @@ function SessionRun({ subjectId, topicId }) {
 
   function check(value = response) {
     if (checked || !isAnswered(task, value)) return
+    const right = grade(task, value)
     setResponse(value)
     setChecked(true)
-    setResults((r) => [...r, { prompt: promptOf(task), ok: grade(task, value), answer: answerText(task) }])
+    haptic(right ? HAPTIC.correct : HAPTIC.wrong)
+    setResults((r) => [...r, { prompt: promptOf(task), ok: right, answer: answerText(task) }])
   }
 
   function finish() {
@@ -178,6 +181,7 @@ function SessionRun({ subjectId, topicId }) {
             <p className="feedback__title">
               <Icon name={ok ? 'check' : 'x'} size={22} />
               {task.type === 'flash' ? (ok ? 'Bra, du kunne den!' : 'Den tar vi igjen senere') : ok ? 'Riktig!' : 'Ikke helt'}
+              {ok && <span className="xp-pop">+{XP_PER_CORRECT} XP</span>}
             </p>
             {!ok && task.type !== 'flash' && <p className="feedback__answer">Riktig svar: {answerText(task)}</p>}
             {task.explain && <p className="feedback__explain">{task.explain}</p>}
@@ -201,14 +205,22 @@ function SessionRun({ subjectId, topicId }) {
             </button>
           )
         ) : (
+          <>
+          {!isAnswered(task, response) && (
+            <p id="check-hint" className="session__check-hint">
+              {task.type === 'fill' ? 'Skriv svaret ditt først' : task.type === 'order' ? 'Dra kortene i rekkefølge, så sjekk' : 'Velg et svar først'}
+            </p>
+          )}
           <button
             type="button"
             className="btn btn--primary btn--block"
             onClick={() => check()}
             disabled={!isAnswered(task, response)}
+            aria-describedby={isAnswered(task, response) ? undefined : 'check-hint'}
           >
             Sjekk svar
           </button>
+          </>
         )}
       </footer>
     </section>

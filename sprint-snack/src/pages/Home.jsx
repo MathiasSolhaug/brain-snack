@@ -26,7 +26,7 @@ export default function Home() {
           <span className="brand__mark" aria-hidden="true">
             <Icon name="bolt" size={18} />
           </span>
-          Sprint Snack
+          Brain Snack
         </p>
         <p className="streak-chip" aria-label={`${streak} dager på rad`}>
           <Icon name="flame" size={18} />
