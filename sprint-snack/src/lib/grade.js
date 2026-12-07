@@ -111,6 +111,6 @@ export const INSTRUCTION = {
   mc: 'Velg ett svar',
   tf: 'Sant eller usant?',
   fill: 'Skriv svaret',
-  order: 'Sett i riktig rekkefølge',
+  order: 'Dra kortene i riktig rekkefølge',
   flash: 'Tenk på svaret, og snu kortet',
 }

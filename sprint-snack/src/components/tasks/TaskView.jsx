@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import Icon from '../Icon.jsx'
 
 function ChoiceTask({ task, response, checked, onChange }) {
@@ -93,22 +94,77 @@ function FillTask({ task, response, checked, onChange, onSubmit }) {
 }
 
 function OrderTask({ response, checked, onChange, task }) {
+  const listRef = useRef(null)
+  // drag: { id, from, over, startY, dy, step } while a card is held
+  const [drag, setDrag] = useState(null)
+
   const move = (from, to) => {
-    if (to < 0 || to >= response.length) return
+    if (to < 0 || to >= response.length || to === from) return
     const next = [...response]
     const [item] = next.splice(from, 1)
     next.splice(to, 0, item)
     onChange(next)
   }
+
+  const onPointerDown = (e, i) => {
+    if (checked || drag || e.button > 0 || e.target.closest('button')) return
+    const items = listRef.current?.children
+    if (!items) return
+    const first = items[0].getBoundingClientRect()
+    const step = items.length > 1 ? items[1].getBoundingClientRect().top - first.top : first.height
+    e.currentTarget.setPointerCapture(e.pointerId)
+    setDrag({ id: e.pointerId, from: i, over: i, startY: e.clientY, dy: 0, step })
+  }
+
+  const onPointerMove = (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    const last = response.length - 1
+    const min = -drag.from * drag.step
+    const max = (last - drag.from) * drag.step
+    const dy = Math.max(min, Math.min(max, e.clientY - drag.startY))
+    const over = Math.max(0, Math.min(last, drag.from + Math.round(dy / drag.step)))
+    setDrag({ ...drag, dy, over })
+  }
+
+  const endDrag = (e, commit) => {
+    if (!drag || e.pointerId !== drag.id) return
+    if (commit) move(drag.from, drag.over)
+    setDrag(null)
+  }
+
+  const offsetOf = (i) => {
+    if (!drag) return 0
+    const { from, over, dy, step } = drag
+    if (i === from) return dy
+    if (from < over && i > from && i <= over) return -step
+    if (from > over && i >= over && i < from) return step
+    return 0
+  }
+
   return (
-    <ol className="order">
+    <ol ref={listRef} className={`order${drag ? ' is-dragging' : ''}${checked ? ' is-locked' : ''}`}>
       {response.map((item, i) => {
         const state = checked ? (item === task.items[i] ? ' is-correct' : ' is-wrong') : ''
+        const dragged = drag?.from === i ? ' is-dragged' : ''
+        const offset = offsetOf(i)
         return (
-          <li key={item} className={`order__item${state}`}>
+          <li
+            key={item}
+            className={`order__item${state}${dragged}`}
+            style={offset ? { transform: `translateY(${offset}px)` } : undefined}
+            onPointerDown={(e) => onPointerDown(e, i)}
+            onPointerMove={onPointerMove}
+            onPointerUp={(e) => endDrag(e, true)}
+            onPointerCancel={(e) => endDrag(e, false)}
+          >
             <span className="order__pos" aria-hidden="true">
               {i + 1}
             </span>
+            {!checked && (
+              <span className="order__grip" aria-hidden="true">
+                <Icon name="grip" size={20} />
+              </span>
+            )}
             <span className="order__text">{item}</span>
             {!checked && (
               <span className="order__moves">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import FormulaList from '../components/FormulaList.jsx'
 import Icon from '../components/Icon.jsx'
 import TaskView from '../components/tasks/TaskView.jsx'
 import { findTopic } from '../data/subjects.js'
@@ -158,6 +159,12 @@ function SessionRun({ subjectId, topicId }) {
           flipped={flipped}
           onFlip={() => setFlipped(true)}
         />
+        {topic.formulas?.length > 0 && (
+          <details className="formula-peek">
+            <summary>Formelark for {topic.title.toLowerCase()}</summary>
+            <FormulaList formulas={topic.formulas} />
+          </details>
+        )}
       </div>
 
       <footer className="session__foot">

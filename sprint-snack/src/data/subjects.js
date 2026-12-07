@@ -2,6 +2,8 @@
 // Task types: mc (options + answer index), tf (answer bool), fill (answers[] + optional suffix),
 // order (items in the correct order), flash (front/back).
 
+import { r1Subject } from './r1.js'
+
 export const subjects = [
   {
     id: 'matematikk',
@@ -14,6 +16,35 @@ export const subjects = [
         title: 'Prosentregning',
         minutes: 2,
         goal: 'Bruke prosent i praktiske situasjoner, som rabatt og prisøkning.',
+        formulas: [
+          {
+            name: 'Prosent av et tall',
+            formula: 'del = p/100 · helhet',
+            parts: [
+              ['p/100', 'prosenten som desimaltall (25 % = 0,25)'],
+              ['helhet', 'tallet du tar prosent av'],
+            ],
+            note: '10 % av 450 = 0,10 · 450 = 45.',
+          },
+          {
+            name: 'Vekstfaktor',
+            formula: 'ny verdi = gammel verdi · vekstfaktor',
+            parts: [
+              ['økning med p %', 'vekstfaktor 1 + p/100 (20 % opp → 1,2)'],
+              ['nedgang med p %', 'vekstfaktor 1 − p/100 (20 % rabatt → 0,8)'],
+            ],
+            note: '800 kr med 25 % rabatt: 800 · 0,75 = 600 kr.',
+          },
+          {
+            name: 'Prosentvis endring',
+            formula: 'endring i % = (ny − gammel) / gammel · 100',
+            parts: [
+              ['ny − gammel', 'hvor mye verdien endret seg'],
+              ['/ gammel', 'sammenlign alltid med verdien du startet med'],
+            ],
+            note: '200 kr → 250 kr: 50 / 200 = 0,25 = 25 %.',
+          },
+        ],
         tasks: [
           {
             type: 'mc',
@@ -66,6 +97,39 @@ export const subjects = [
         title: 'Brøk og desimaltall',
         minutes: 2,
         goal: 'Regne med brøk og desimaltall, og bytte mellom dem.',
+        formulas: [
+          {
+            name: 'Legge sammen brøker',
+            formula: 'a/b + c/d = (a·d + c·b) / (b·d)',
+            parts: [
+              ['b·d', 'felles nevner'],
+              ['a·d og c·b', 'tellerne utvidet til samme nevner'],
+            ],
+            note: '1/2 + 1/4 = 2/4 + 1/4 = 3/4. Bruk minste felles nevner når du kan.',
+          },
+          {
+            name: 'Gange brøker',
+            formula: 'a/b · c/d = (a·c) / (b·d)',
+            parts: [
+              ['a·c', 'teller ganger teller'],
+              ['b·d', 'nevner ganger nevner'],
+            ],
+          },
+          {
+            name: 'Dele på en brøk',
+            formula: 'a/b : c/d = a/b · d/c',
+            parts: [['d/c', 'den omvendte brøken: snu den du deler på']],
+          },
+          {
+            name: 'Brøk til desimaltall og prosent',
+            formula: 'a/b = a : b',
+            parts: [
+              ['a : b', 'del telleren på nevneren'],
+              ['· 100', 'gjør desimaltallet om til prosent'],
+            ],
+            note: '3/4 = 0,75 = 75 %.',
+          },
+        ],
         tasks: [
           {
             type: 'mc',
@@ -111,6 +175,30 @@ export const subjects = [
         title: 'Likninger',
         minutes: 3,
         goal: 'Løse enkle likninger og forklare framgangsmåten.',
+        formulas: [
+          {
+            name: 'Balanseprinsippet',
+            formula: 'VS = HS  ⇒  VS + c = HS + c  og  VS · c = HS · c',
+            parts: [
+              ['VS, HS', 'venstre og høyre side av likhetstegnet'],
+              ['c', 'gjør det samme på begge sider (ikke del på 0)'],
+            ],
+          },
+          {
+            name: 'Løse ax + b = c',
+            formula: 'x = (c − b) / a',
+            parts: [
+              ['− b', 'trekk fra konstantleddet på begge sider'],
+              ['/ a', 'del på tallet foran x'],
+            ],
+            note: '3x + 2 = 11 ⇒ 3x = 9 ⇒ x = 3.',
+          },
+          {
+            name: 'Sett prøve',
+            formula: 'sett x inn: VS = HS?',
+            parts: [['VS = HS', 'da er løsningen riktig']],
+          },
+        ],
         tasks: [
           {
             type: 'mc',
@@ -146,6 +234,7 @@ export const subjects = [
       },
     ],
   },
+  r1Subject,
   {
     id: 'engelsk',
     name: 'Engelsk',

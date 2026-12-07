@@ -343,6 +343,9 @@
 .tone-lilac {
   --tone: var(--c-lilac);
 }
+.tone-mint {
+  --tone: var(--c-mint);
+}
 
 .subject-grid {
   display: grid;
@@ -1174,4 +1177,122 @@
 .switch:focus-visible {
   outline: 3px solid var(--c-accent);
   outline-offset: 2px;
+}
+
+/* ---------- order: drag to move ---------- */
+.order__item {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.order.is-locked .order__item {
+  touch-action: auto;
+  cursor: default;
+}
+.order__grip {
+  display: flex;
+  flex: none;
+  color: var(--c-muted);
+}
+.order.is-dragging .order__item {
+  transition: transform var(--dur) var(--ease);
+}
+.order.is-dragging .order__item.is-dragged {
+  z-index: 2;
+  transition: none;
+  cursor: grabbing;
+  border-color: var(--c-ink);
+  box-shadow: 0 10px 24px rgb(12 42 36 / 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .order.is-dragging .order__item {
+    transition: none;
+  }
+}
+
+/* ---------- formula breakdowns ---------- */
+.formula-list {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.formula {
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 2px solid var(--c-soft);
+  border-radius: var(--r-sm);
+}
+.formula__name {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-muted);
+}
+.formula__expr {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  overflow-x: auto;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--tone, var(--c-soft));
+  border-radius: var(--r-sm);
+}
+.formula__parts {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+}
+.formula__part {
+  display: grid;
+  grid-template-columns: minmax(72px, auto) 1fr;
+  gap: var(--sp-3);
+}
+.formula__part dt {
+  font-weight: 700;
+}
+.formula__part dd {
+  margin: 0;
+  color: var(--c-muted);
+}
+.formula__note {
+  margin: var(--sp-3) 0 0;
+  font-size: var(--fs-sm);
+}
+.formula-topic + .formula-topic {
+  border-top: 1px solid var(--c-line);
+}
+.formula-topic > summary,
+.formula-peek > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+}
+.formula-topic[open] > summary {
+  margin-bottom: var(--sp-2);
+}
+.formula-topic[open] {
+  padding-bottom: var(--sp-4);
+}
+.formula-topic__count {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-muted);
+}
+.formula-peek {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-sm);
+}
+.formula-peek > summary {
+  justify-content: flex-start;
+  color: var(--c-muted);
 }

@@ -20,7 +20,7 @@ export default function Home() {
   const greeting = state.name ? `Hei, ${state.name}!` : 'Hei!'
 
   return (
-    <div className="page">
+    <div className="page page--home">
       <header className="home-head">
         <p className="brand">
           <span className="brand__mark" aria-hidden="true">

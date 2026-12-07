@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
+import FormulaList from '../components/FormulaList.jsx'
 import TopicRow from '../components/TopicRow.jsx'
 import { findSubject } from '../data/subjects.js'
 import { topicKey } from '../state/selectors.js'
@@ -33,6 +34,24 @@ export default function Subject() {
           ))}
         </ul>
       </section>
+      {subject.topics.some((t) => t.formulas?.length) && (
+        <section className={`section tone-${subject.tone}`} aria-labelledby="formulas-title">
+          <h2 id="formulas-title" className="section__title">
+            Formler forklart
+          </h2>
+          {subject.topics
+            .filter((t) => t.formulas?.length)
+            .map((t) => (
+              <details key={t.id} className="formula-topic">
+                <summary>
+                  {t.title}
+                  <span className="formula-topic__count">{t.formulas.length} formler</span>
+                </summary>
+                <FormulaList formulas={t.formulas} />
+              </details>
+            ))}
+        </section>
+      )}
       <section className="section">
         <h2 className="section__title">Kompetansemål (LK20, forenklet)</h2>
         <ul className="goal-list">
