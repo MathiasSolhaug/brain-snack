@@ -19,7 +19,7 @@ export default function Progress() {
 
   return (
     <div className="page">
-      <PageHeader eyebrow="Din fremgang" title="Fremgang">
+      <PageHeader title="Fremgang">
         <p className="muted">Denne uken • {weekRangeLabel(week.start)}</p>
       </PageHeader>
 
@@ -73,7 +73,10 @@ export default function Progress() {
           <ul className="topic-list">
             {subjectsDone.map((row) => (
               <li key={row.subject.id} className={`stat-card tone-${row.subject.tone}`}>
-                <span className="stat-card__name">{row.subject.name}</span>
+                <span className="stat-card__name">
+                  <span className="stat-card__dot" aria-hidden="true" />
+                  {row.subject.name}
+                </span>
                 <span className="muted">
                   {row.sessions} {row.sessions === 1 ? 'økt' : 'økter'} • {row.minutes} minutter
                 </span>

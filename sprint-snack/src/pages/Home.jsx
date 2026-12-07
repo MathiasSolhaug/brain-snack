@@ -17,11 +17,15 @@ export default function Home() {
   const restOfWeek = laterPlans.filter((p) => p.date <= addDays(week.start, 6))
   const planned = plan ? findTopic(plan.subjectId, plan.topicId) : null
   const next = planned ?? recommendedTopic(state)
-  const greeting = state.name ? `Hei, ${state.name}!` : 'Hei!'
+  const greeting = state.name ? `Hei, ${state.name}` : 'Hei'
+  const dateLabel = new Intl.DateTimeFormat('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 
   return (
     <div className="page page--home">
       <header className="home-head">
+        <p className="home-head__date">
+          {greeting} · <span>{dateLabel}</span>
+        </p>
         <p className="brand">
           <span className="brand__mark" aria-hidden="true">
             <Icon name="bolt" size={18} />
@@ -37,10 +41,8 @@ export default function Home() {
       <section className="hero card card--dark" aria-labelledby="next-title">
         <p className="eyebrow eyebrow--light">{planned ? 'Neste økt' : 'Anbefalt nå'}</p>
         <h1 id="next-title" className="hero__title">
-          {greeting}
-          <span className="hero__sub">
-            {next.subject.name} • {next.topic.title}
-          </span>
+          {next.topic.title}
+          <span className="hero__sub">{next.subject.name}</span>
         </h1>
         <p className="hero__meta">
           <Icon name="clock" size={16} />
@@ -65,8 +67,8 @@ export default function Home() {
           </h2>
           <p className="muted">
             {xpToday >= state.dailyGoalXp
-              ? `Nådd! ${xpToday} XP i dag.`
-              : `${xpToday} av ${state.dailyGoalXp} XP. En snack til gir ca. 50 XP.`}
+              ? `Nådd: ${xpToday} XP i dag`
+              : `${xpToday} av ${state.dailyGoalXp} XP i dag. En snack gir ca. 50 XP.`}
           </p>
         </div>
       </section>

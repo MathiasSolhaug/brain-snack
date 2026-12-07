@@ -11,7 +11,7 @@ export default function Result() {
   const r = state.lastResult
   const found = r ? findTopic(r.subjectId, r.topicId) : null
 
-  if (!r || !found) {
+  if (!r || !found || !Array.isArray(r.items) || !(r.total > 0)) {
     return (
       <div className="page">
         <h1 className="page-title">Ingen resultat ennå</h1>
@@ -25,7 +25,7 @@ export default function Result() {
 
   const after = nextTopic(r.subjectId, r.topicId)
   const pct = Math.round((r.correct / r.total) * 100)
-  const headline = pct === 100 ? 'Perfekt!' : pct >= 60 ? 'Bra jobba!' : 'Godt forsøk!'
+  const headline = pct === 100 ? 'Alt riktig' : pct >= 60 ? 'Bra jobbet' : 'Godt forsøk'
 
   return (
     <div className="page">
@@ -67,9 +67,9 @@ export default function Result() {
         </h2>
         <ol className="summary">
           {r.items.map((item, i) => (
-            <li key={i} className={`summary__item ${item.ok ? 'is-correct' : 'is-wrong'}`}>
+            <li key={i} className={`summary__item ${item.ok ? 'summary__item--ok' : 'summary__item--miss'}`}>
               <Icon name={item.ok ? 'check' : 'x'} size={20} />
-              <span>
+              <span className="summary__text">
                 <span className="summary__prompt">{item.prompt}</span>
                 {!item.ok && <span className="summary__answer">Riktig svar: {item.answer}</span>}
               </span>
@@ -78,7 +78,7 @@ export default function Result() {
         </ol>
       </section>
 
-      <div className="stack">
+      <div className="stack result-actions">
         <Link className="btn btn--primary btn--block" to={`/okt/${after.subject.id}/${after.topic.id}`}>
           Neste snack: {after.topic.title}
         </Link>

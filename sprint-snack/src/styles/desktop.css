@@ -1,5 +1,7 @@
 /* Desktop and tablet layout. Phone styles stay in components.css. */
 .bottom-nav__brand { display: none; }
+.home-head__date { display: none; margin: 0; font-size: var(--fs-lg); font-weight: 700; }
+.home-head__date span { font-weight: 500; color: var(--c-muted); }
 
 @media (min-width: 768px) {
   .subject-grid { grid-template-columns: repeat(3, 1fr); }
@@ -10,6 +12,8 @@
   body { background: var(--c-backdrop); }
   .shell {
     display: grid;
+    /* paint the sidebar column on the shell so it reaches the bottom of long pages */
+    background: linear-gradient(to right, var(--c-surface) 247px, var(--c-soft) 247px 248px, var(--c-bg) 248px);
     grid-template-columns: 248px minmax(0, 1fr);
     box-shadow: none;
   }
@@ -22,13 +26,13 @@
     position: sticky; top: 0; left: auto; transform: none;
     width: auto; max-width: none; height: 100dvh;
     padding: var(--sp-6) var(--sp-4);
-    border-top: 0; border-right: 1px solid var(--c-soft);
+    border-top: 0; border-right: 0; background: transparent;
     box-shadow: none;
     display: flex; flex-direction: column; gap: var(--sp-6);
   }
   .bottom-nav__brand {
     display: flex; align-items: center; gap: var(--sp-2);
-    font-size: var(--fs-lg); font-weight: 800; padding-inline: var(--sp-3);
+    font-size: var(--fs-lg); font-weight: 700; padding-inline: var(--sp-3);
   }
   .bottom-nav__brand img { width: 32px; height: 32px; }
   .bottom-nav__list { display: grid; grid-template-columns: 1fr; gap: var(--sp-1); height: auto; }
@@ -43,6 +47,8 @@
   .bottom-nav__link.active:hover { background: var(--c-accent); }
 
   .page { max-width: 1040px; margin-inline: auto; padding-top: var(--sp-8); }
+  /* forms, lists and reading pages: a comfortable measure instead of 950px wide inputs */
+  .shell__main:not(.shell__main--focus) > .page:not(.page--home) { max-width: 760px; margin-inline: 0; }
 
   /* Home: two columns, main action left, progress right */
   .page--home { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; column-gap: var(--sp-6); }
@@ -59,7 +65,8 @@
 }
 
 @media (min-width: 1024px) {
-  .page--home .home-head { justify-content: flex-end; }
+  .page--home .home-head { justify-content: space-between; }
+  .home-head__date { display: block; }
 }
 
 /* ---- session footer and answer feedback on desktop ---- */

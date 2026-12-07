@@ -189,7 +189,7 @@ function SessionRun({ subjectId, topicId }) {
             <div className="feedback__body">
             <p className="feedback__title">
               <Icon name={ok ? 'check' : 'x'} size={22} />
-              {task.type === 'flash' ? (ok ? 'Bra, du kunne den!' : 'Den tar vi igjen senere') : ok ? 'Riktig!' : 'Ikke helt'}
+              {task.type === 'flash' ? (ok ? 'Du kunne den' : 'Den tar vi igjen senere') : ok ? 'Riktig!' : 'Ikke helt'}
               {ok && <span className="xp-pop">+{XP_PER_CORRECT} XP</span>}
             </p>
             {!ok && task.type !== 'flash' && <p className="feedback__answer">Riktig svar: {answerText(task)}</p>}
